@@ -1,5 +1,890 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Twitter/Thread-Inspired Design System Variables */
+:root {
+  /* Twitter/X Color Palette */
+  --twitter-primary: #1DA1F2;
+  --twitter-secondary: #14171A;
+  --twitter-accent: #657786;
+  --twitter-highlight: #1A91DA;
+  --twitter-success: #17BF63;
+  --twitter-warning: #FFAD1F;
+  --twitter-error: #E0245E;
+  
+  /* Thread-inspired Colors */
+  --thread-primary: #000000;
+  --thread-secondary: #1A1A1A;
+  --thread-accent: #333333;
+  --thread-text: #FFFFFF;
+  --thread-text-secondary: #71767B;
+  --thread-border: #2F3336;
+  --thread-hover: #1A1A1A;
+  
+  /* Modern Gradients */
+  --gradient-twitter: linear-gradient(135deg, #1DA1F2, #14171A, #657786);
+  --gradient-thread: linear-gradient(135deg, #000000, #1A1A1A, #333333);
+  --gradient-sunset: linear-gradient(135deg, #FF6B6B, #FF8E53, #FF6B9D);
+  --gradient-ocean: linear-gradient(135deg, #667eea, #764ba2);
+  --gradient-forest: linear-gradient(135deg, #134e5e, #71b280);
+  --gradient-neon: linear-gradient(135deg, #00F5FF, #FF00FF, #FFFF00);
+  
+  /* Neutral Colors */
+  --text-primary: #1a1a1a;
+  --text-secondary: #8e8e8e;
+  --text-light: #ffffff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-card: #ffffff;
+  --border-color: #dbdbdb;
+  --border-light: #efefef;
+  
+  /* Twitter/Thread Specific */
+  --bg-thread: #000000;
+  --bg-thread-secondary: #1A1A1A;
+  --bg-thread-card: #16181C;
+  --text-thread: #FFFFFF;
+  --text-thread-secondary: #71767B;
+  --border-thread: #2F3336;
+  
+  /* Shadows & Effects */
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --shadow-colored: 0 8px 32px rgba(228, 64, 95, 0.2);
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 50%;
+  
+  /* Transitions */
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  --text-primary: #ffffff;
+  --text-secondary: #a8a8a8;
+  --text-light: #ffffff;
+  --bg-primary: #000000;
+  --bg-secondary: #121212;
+  --bg-card: #1a1a1a;
+  --border-color: #262626;
+  --border-light: #2a2a2a;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-strong: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-colored: 0 8px 32px rgba(29, 161, 242, 0.3);
+  
+  /* Twitter/Thread Dark Mode */
+  --bg-thread: #000000;
+  --bg-thread-secondary: #1A1A1A;
+  --bg-thread-card: #16181C;
+  --text-thread: #FFFFFF;
+  --text-thread-secondary: #71767B;
+  --border-thread: #2F3336;
+}
 
 html {
   scroll-behavior: smooth;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Instagram-Inspired Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wiggle {
+  0%, 7% {
+    transform: rotateZ(0);
+  }
+  15% {
+    transform: rotateZ(-15deg);
+  }
+  20% {
+    transform: rotateZ(10deg);
+  }
+  25% {
+    transform: rotateZ(-10deg);
+  }
+  30% {
+    transform: rotateZ(6deg);
+  }
+  35% {
+    transform: rotateZ(-4deg);
+  }
+  40%, 100% {
+    transform: rotateZ(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes twitterPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes threadSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%, 50% {
+    border-color: transparent;
+  }
+  51%, 100% {
+    border-color: var(--twitter-primary);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--twitter-primary);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--twitter-primary), 0 0 30px var(--twitter-primary);
+  }
+}
+
+/* Animation Utility Classes */
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.animate-fadeInScale {
+  animation: fadeInScale 0.6s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s ease-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+  animation: rotate 2s linear infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-twitterPulse {
+  animation: twitterPulse 2s ease-in-out infinite;
+}
+
+.animate-threadSlide {
+  animation: threadSlide 0.6s ease-out;
+}
+
+.animate-typing {
+  animation: typing 3s steps(40, end);
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Instagram-Inspired Effects */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-effect-dark {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hover-lift {
+  transition: var(--transition-smooth);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-strong);
+}
+
+.icon-hover {
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.icon-hover:hover {
+  transform: scale(1.1) rotate(5deg);
+  filter: brightness(1.2);
+}
+
+.gradient-text {
+  background: var(--gradient-twitter);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.twitter-text {
+  color: var(--twitter-primary);
+}
+
+.thread-text {
+  color: var(--text-thread);
+}
+
+.thread-text-secondary {
+  color: var(--text-thread-secondary);
+}
+
+.typing-cursor {
+  border-right: 2px solid var(--twitter-primary);
+  animation: blink 1s infinite;
+}
+
+/* Twitter/Thread-Inspired Button Styles */
+.btn-primary {
+  background: var(--twitter-primary);
+  border: none;
+  border-radius: 9999px;
+  padding: 12px 24px;
+  color: white;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: var(--twitter-highlight);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-colored);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--twitter-primary);
+  border-radius: 9999px;
+  padding: 10px 22px;
+  color: var(--twitter-primary);
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-secondary:hover {
+  background: var(--twitter-primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-colored);
+}
+
+.btn-thread {
+  background: var(--thread-primary);
+  border: 1px solid var(--border-thread);
+  border-radius: 9999px;
+  padding: 12px 24px;
+  color: var(--text-thread);
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-thread:hover {
+  background: var(--thread-hover);
+  border-color: var(--twitter-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(29, 161, 242, 0.3);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(10px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Twitter/Thread-Inspired Card Styles */
+.card-modern {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-strong);
+  border-color: var(--twitter-primary);
+}
+
+.card-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-twitter);
+  transform: scaleX(0);
+  transition: transform var(--transition-smooth);
+}
+
+.card-modern:hover::before {
+  transform: scaleX(1);
+}
+
+.card-thread {
+  background: var(--bg-thread-card);
+  border: 1px solid var(--border-thread);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-thread:hover {
+  border-color: var(--twitter-primary);
+  box-shadow: 0 0 20px rgba(29, 161, 242, 0.1);
+  transform: translateY(-2px);
+}
+
+.card-thread::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--twitter-primary);
+  transform: scaleX(0);
+  transition: transform var(--transition-smooth);
+}
+
+.card-thread:hover::before {
+  transform: scaleX(1);
+}
+
+.tweet-card {
+  background: var(--bg-thread-card);
+  border: 1px solid var(--border-thread);
+  border-radius: 16px;
+  padding: 1rem;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.tweet-card:hover {
+  background: var(--thread-hover);
+  border-color: var(--twitter-primary);
+  transform: translateY(-1px);
+}
+
+.tweet-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--twitter-primary);
+  transform: scaleY(0);
+  transition: transform var(--transition-smooth);
+}
+
+.tweet-card:hover::before {
+  transform: scaleY(1);
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+.card-gradient {
+  background: var(--gradient-instagram);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  color: white;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-gradient:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-colored);
+}
+
+.card-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.card-gradient:hover::before {
+  transform: translateX(100%);
+}
+
+/* Instagram-Inspired Icon Animations */
+.icon-container {
+  position: relative;
+  display: inline-block;
+  transition: var(--transition-smooth);
+}
+
+.icon-container:hover {
+  transform: scale(1.1);
+}
+
+.icon-container::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background: var(--gradient-instagram);
+  border-radius: 50%;
+  opacity: 0;
+  transition: var(--transition-smooth);
+  z-index: -1;
+  filter: blur(10px);
+}
+
+.icon-container:hover::before {
+  opacity: 0.3;
+  transform: scale(1.2);
+}
+
+.tech-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.tech-icon:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: var(--shadow-medium);
+}
+
+.tech-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.tech-icon:hover::before {
+  transform: translateX(100%);
+}
+
+.floating-icon {
+  animation: float 3s ease-in-out infinite;
+}
+
+.bouncing-icon {
+  animation: bounce 2s infinite;
+}
+
+.rotating-icon {
+  animation: rotate 4s linear infinite;
+}
+
+.wiggling-icon {
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+/* Twitter/Thread-Inspired Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--twitter-primary);
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--twitter-highlight);
+  transform: scale(1.1);
+}
+
+/* Twitter/Thread-Inspired Selection */
+::selection {
+  background: rgba(29, 161, 242, 0.2);
+  color: inherit;
+}
+
+/* Focus Styles */
+*:focus {
+  outline: 2px solid var(--twitter-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Responsive Design Improvements */
+@media (max-width: 768px) {
+  :root {
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+  }
+  
+  .card-modern,
+  .card-glass,
+  .card-gradient {
+    padding: 1.5rem;
+  }
+  
+  .tech-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-modern,
+  .card-glass,
+  .card-gradient {
+    padding: 1rem;
+  }
+  
+  .tech-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+/* High DPI Display Support */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .tech-icon {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Accessibility Improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .card-thread,
+  .tweet-card {
+    border-width: 2px;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-thread {
+    border-width: 2px;
+  }
+}
+
+/* Focus Visible Support */
+.focus-visible:focus {
+  outline: 2px solid var(--twitter-primary);
+  outline-offset: 2px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--twitter-primary);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Print Styles */
+@media print {
+  .floating-action-button,
+  .toast-notification,
+  .particle-background {
+    display: none !important;
+  }
+  
+  .card-thread,
+  .tweet-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
 }
